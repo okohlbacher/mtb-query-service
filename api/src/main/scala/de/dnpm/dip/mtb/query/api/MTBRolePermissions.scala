@@ -45,6 +45,41 @@ object MTBReportingPermissions extends PermissionEnumeration
 
 }
 
+object MTBPatientDirectoryPermissions extends PermissionEnumeration
+{
+  val Read = Value("mtb_patient_directory_read")
+
+  override val display =
+    Map(Read -> "MTB: Eigene Fälle einsehen")
+
+  override val description =
+    Map(Read -> "MTB-Such-Modul: Patienten des eigenen Standorts auflisten und per Pseudonym suchen")
+}
+
+class MTBPatientDirectoryPermissionsSPI extends PermissionsSPI
+{
+  override def getInstance: Permissions = MTBPatientDirectoryPermissions
+}
+
+
+object MTBPatientDirectoryRoles extends Roles
+{
+  val PatientDirectoryRights = Role(
+    name = "mtb_patient_directory_rights",
+    display = "MTB: Eigene Fälle",
+    permissions = MTBPatientDirectoryPermissions.permissions,
+    Some(s"MTB: Liste der Patienten des eigenen Standorts mit Suche nach Pseudonym; wirksam nur zusammen mit „${MTBQueryRoles.PrivilegedQueryRights.display}“")
+  )
+
+  override val roles: Set[Role] = Set(PatientDirectoryRights)
+}
+
+class MTBPatientDirectoryRolesSPI extends RolesSPI
+{
+  override def getInstance: Roles = MTBPatientDirectoryRoles
+}
+
+
 object MTBReportingRoles extends Roles
 {
   val ReportingRights = Role(

@@ -43,6 +43,73 @@ class PermissionTests extends AnyFlatSpec
   }
 
 
+  "Patient directory permissions" must "expose only the read permission with its German texts" in {
+
+    MTBPatientDirectoryPermissions.Read.toString mustBe "mtb_patient_directory_read"
+    MTBPatientDirectoryPermissions.values.toSet mustBe Set(MTBPatientDirectoryPermissions.Read)
+    MTBPatientDirectoryPermissions.permissions mustBe Set(
+      Permission(
+        "mtb_patient_directory_read",
+        "MTB: Eigene Fälle einsehen",
+        Some("MTB-Such-Modul: Patienten des eigenen Standorts auflisten und per Pseudonym suchen")
+      )
+    )
+
+  }
+
+
+  "Patient directory roles" must "expose only the directory role with its German texts" in {
+
+    MTBPatientDirectoryRoles.roles mustBe Set(
+      Role(
+        "mtb_patient_directory_rights",
+        "MTB: Eigene Fälle",
+        MTBPatientDirectoryPermissions.permissions,
+        Some("MTB: Liste der Patienten des eigenen Standorts mit Suche nach Pseudonym; wirksam nur zusammen mit „MTB: Privilegierte Rechte Such-Modul“")
+      )
+    )
+
+  }
+
+
+  "Patient directory permission and role providers" must "be discoverable through the loaders" in {
+
+    Permissions.getAll.filter(_.name == "mtb_patient_directory_read") mustBe
+      MTBPatientDirectoryPermissions.permissions
+    Roles.getAll.filter(_.name == "mtb_patient_directory_rights") mustBe
+      MTBPatientDirectoryRoles.roles
+
+  }
+
+
+  "The loaded patient directory role" must "be the only role holding exactly the directory permission" in {
+
+    val roles = Roles.getAll
+    roles.find(_.name == "mtb_patient_directory_rights").get.permissions.map(_.name) mustBe
+      Set("mtb_patient_directory_read")
+    roles.filter(_.permissions.exists(_.name == "mtb_patient_directory_read")).map(_.name) mustBe
+      Set("mtb_patient_directory_rights")
+
+  }
+
+
+  "The loaded query roles" must "retain their original permission sets" in {
+
+    val roles = Roles.getAll
+    val basicPermissions = Set(
+      "mtb_query_submit",
+      "mtb_result_summary_read",
+      "mtb_patient_matches_read"
+    )
+
+    roles.filter(_.name == "mtb_basic_query_rights").map(_.permissions.map(_.name)) mustBe
+      Set(basicPermissions)
+    roles.filter(_.name == "mtb_privileged_query_rights").map(_.permissions.map(_.name)) mustBe
+      Set(basicPermissions + "mtb_patient_record_read")
+
+  }
+
+
   "Similarity permissions" must "retain their code and texts" in {
 
     MTBSimilarityPermissions.Search.toString mustBe "mtb_similarity_search"

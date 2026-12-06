@@ -159,10 +159,12 @@ with SimilarityTestSupport
     val registrations = Seq(
       "de.dnpm.dip.service.auth.PermissionsSPI" -> Seq(
         "de.dnpm.dip.mtb.query.api.MTBQueryPermissionsSPI",
+        "de.dnpm.dip.mtb.query.api.MTBPatientDirectoryPermissionsSPI",
         "de.dnpm.dip.mtb.query.api.MTBSimilarityPermissionsSPI"
       ),
       "de.dnpm.dip.service.auth.RolesSPI" -> Seq(
         "de.dnpm.dip.mtb.query.api.MTBQueryRolesSPI",
+        "de.dnpm.dip.mtb.query.api.MTBPatientDirectoryRolesSPI",
         "de.dnpm.dip.mtb.query.api.MTBSimilarityRolesSPI"
       ),
       "de.dnpm.dip.mtb.query.api.MTBSimilarityServiceProvider" -> Seq(

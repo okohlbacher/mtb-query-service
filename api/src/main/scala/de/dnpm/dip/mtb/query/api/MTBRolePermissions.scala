@@ -68,3 +68,43 @@ class MTBReportingRolesSPI extends RolesSPI
 {
   override def getInstance: Roles = MTBReportingRoles
 }
+
+
+object MTBSimilarityPermissions extends PermissionEnumeration
+{
+  val Search =
+    Value("mtb_similarity_search")
+
+  override val display =
+    Map(Search -> "MTB: Ähnliche Patienten suchen")
+
+  override val description =
+    Map(Search -> "MTB-Such-Modul: Suche nach ähnlichen Patienten am eigenen Standort")
+}
+
+class MTBSimilarityPermissionsSPI extends PermissionsSPI
+{
+  override def getInstance: Permissions =
+    MTBSimilarityPermissions
+}
+
+
+object MTBSimilarityRoles extends Roles
+{
+  val SimilarityRights =
+    Role(
+      name = "mtb_similarity_rights",
+      display = "MTB: Rechte Ähnliche-Patienten-Suche",
+      permissions = MTBSimilarityPermissions.permissions,
+      Some("MTB: Suche nach ähnlichen Patienten am eigenen Standort")
+    )
+
+  override val roles: Set[Role] =
+    Set(SimilarityRights)
+}
+
+class MTBSimilarityRolesSPI extends RolesSPI
+{
+  override def getInstance: Roles =
+    MTBSimilarityRoles
+}

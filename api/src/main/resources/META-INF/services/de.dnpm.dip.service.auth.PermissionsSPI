@@ -1,1 +1,2 @@
 de.dnpm.dip.mtb.query.api.MTBQueryPermissionsSPI
+de.dnpm.dip.mtb.query.api.MTBSimilarityPermissionsSPI

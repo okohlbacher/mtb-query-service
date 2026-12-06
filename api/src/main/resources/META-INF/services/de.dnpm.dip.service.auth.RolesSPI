@@ -1,1 +1,2 @@
 de.dnpm.dip.mtb.query.api.MTBQueryRolesSPI
+de.dnpm.dip.mtb.query.api.MTBSimilarityRolesSPI

@@ -35,7 +35,8 @@ lazy val api = project
     libraryDependencies ++= Seq(
       dependencies.scalatest,
       dependencies.mtb_model,
-      dependencies.service_base
+      dependencies.service_base,
+      dependencies.similarity_core
     )
   )
 
@@ -47,6 +48,8 @@ lazy val impl = project
       dependencies.scalatest,
       dependencies.mtb_generators,
       dependencies.connector_base,
+      dependencies.similarity_dip,
+      dependencies.similarity_mtb,
       dependencies.icd10gm,
       dependencies.icdo3,
       dependencies.icd_catalogs,
@@ -67,17 +70,20 @@ lazy val impl = project
 
 lazy val dependencies =
   new {
-    val scalatest      = "org.scalatest"  %% "scalatest"              % "3.2.20" % Test
-    val service_base   = "de.dnpm.dip"    %% "service-base"           % "1.5.7"
-    val mtb_model      = "de.dnpm.dip"    %% "mtb-dto-model"          % "1.2.5"
-    val mtb_generators = "de.dnpm.dip"    %% "mtb-dto-generators"     % "1.2.4"
-    val connector_base = "de.dnpm.dip"    %% "connector-base"         % "1.2.2"
-    val icd10gm        = "de.dnpm.dip"    %% "icd10gm-impl"           % "1.1.5" % Test
-    val icdo3          = "de.dnpm.dip"    %% "icdo3-impl"             % "1.1.5" % Test
-    val icd_catalogs   = "de.dnpm.dip"    %% "icd-claml-packaged"     % "1.1.5" % Test
-    val atc_impl       = "de.dnpm.dip"    %% "atc-impl"               % "1.1.4" % Test
-    val atc_catalogs   = "de.dnpm.dip"    %% "atc-catalogs-packaged"  % "1.1.4" % Test
-    val hgnc_geneset   = "de.dnpm.dip"    %% "hgnc-gene-set-impl"     % "1.1.4" % Test
+    val scalatest       = "org.scalatest"  %% "scalatest"              % "3.2.20" % Test
+    val service_base    = "de.dnpm.dip"    %% "service-base"           % "1.5.7"
+    val similarity_core = "de.dnpm.dip"    %% "similarity-core"        % "0.1.0-SNAPSHOT"
+    val similarity_dip  = "de.dnpm.dip"    %% "similarity-dip"         % "0.1.0-SNAPSHOT"
+    val similarity_mtb  = "de.dnpm.dip"    %% "similarity-mtb"         % "0.1.0-SNAPSHOT"
+    val mtb_model       = "de.dnpm.dip"    %% "mtb-dto-model"          % "1.2.5"
+    val mtb_generators  = "de.dnpm.dip"    %% "mtb-dto-generators"     % "1.2.4"
+    val connector_base  = "de.dnpm.dip"    %% "connector-base"         % "1.2.2"
+    val icd10gm         = "de.dnpm.dip"    %% "icd10gm-impl"           % "1.1.5" % Test
+    val icdo3           = "de.dnpm.dip"    %% "icdo3-impl"             % "1.1.5" % Test
+    val icd_catalogs    = "de.dnpm.dip"    %% "icd-claml-packaged"     % "1.1.5" % Test
+    val atc_impl        = "de.dnpm.dip"    %% "atc-impl"               % "1.1.4" % Test
+    val atc_catalogs    = "de.dnpm.dip"    %% "atc-catalogs-packaged"  % "1.1.4" % Test
+    val hgnc_geneset    = "de.dnpm.dip"    %% "hgnc-gene-set-impl"     % "1.1.4" % Test
   }
 
 
